@@ -24,14 +24,15 @@ handler500 = 'CadVlan.Auth.views.handler500'
 
 
 # Add static urls (useful for development environment)
-urlpatterns = staticfiles_urlpatterns()
+urlpatterns = patterns('', (r'^static/(?P<path>.*)$', 'django.views.static.serve', {'document_root': settings.STATIC_ROOT, 'show_indexes': True}),)
+urlpatterns += staticfiles_urlpatterns()
 
 
 urlpatterns += patterns(
     '',
     # CSS - JS
     (r'^media/(.*)$', 'django.views.static.serve',
-    {'document_root': settings.MEDIA_ROOT})
+     {'document_root': settings.MEDIA_ROOT})
 )
 
 
