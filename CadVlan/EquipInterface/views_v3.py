@@ -114,26 +114,39 @@ def add_interface(request, equipment=None):
             messages.add_message(request, messages.ERROR, e)
             return render_to_response(ADD_EQUIPMENT_INTERFACE, lists, RequestContext(request))
 
-        data["end_record"] = 30000
-        data["asorting_cols"] = []
-        data["searchable_columns"] = []
-
-        envs = client.create_api_environment().search(
-            fields=["name", "id"], search=data)
+        # data["end_record"] = 30000
+        # data["asorting_cols"] = []
+        # data["searchable_columns"] = []
+        #
+        # envs = client.create_api_environment().search(
+        #     fields=["name", "id"], search=data)
+        #
+        # try:
+        #     for e, v in zip(request.POST.getlist('environment'), request.POST.getlist('rangevlan')):
+        #         for obj in envs.get('environments'):
+        #             if obj.get('name') in e:
+        #                 int_env_map = dict(interface=int(interface_id),
+        #                                    environment=int(obj.get('id')),
+        #                                    range_vlans=v)
+        #                 client.create_api_interface_request(
+        #                 ).associate_interface_environments([int_env_map])
+        # except NetworkAPIClientError as e:
+        #     logger.error(e)
+        #     messages.add_message(request, messages.WARNING,
+        #                          'Os ambientes não foram associados à interface.')
 
         try:
-            for e, v in zip(request.POST.getlist('environment'), request.POST.getlist('rangevlan')):
-                for obj in envs.get('environments'):
-                    if obj.get('name') in e:
-                        int_env_map = dict(interface=int(interface_id),
-                                           environment=int(obj.get('id')),
-                                           range_vlans=v)
-                        client.create_api_interface_request(
-                        ).associate_interface_environments([int_env_map])
+            for v in request.POST.getlist('rangevlan'):
+                if v:
+                    int_env_map = dict(interface=int(interface_id),
+                                       environment=None,
+                                       range_vlans=v)
+                    client.create_api_interface_request(
+                    ).associate_interface_environments([int_env_map])
         except NetworkAPIClientError as e:
             logger.error(e)
             messages.add_message(request, messages.WARNING,
-                                 'Os ambientes não foram associados à interface.')
+                                 'Os ranges não foram associados à interface.')
 
         return HttpResponseRedirect('/interface/?search_equipment=%s' % equips.get('name'))
 
@@ -525,13 +538,17 @@ def edit_interface_post(request, interface=None):
             try:
                 for e, v in zip(request.POST.getlist('environmentCh' + str(interface)),
                                 request.POST.getlist('rangevlanCh' + str(interface))):
+                    if not v:
+                        continue
+                    env_id = None
                     for obj in envs.get('environments'):
                         if obj.get('name') in e:
-                            int_env_map = dict(interface=int(interface),
-                                               environment=int(obj.get('id')),
-                                               range_vlans=v)
-                            client.create_api_interface_request(
-                            ).associate_interface_environments([int_env_map])
+                            env_id = int(obj.get('id'))
+                    int_env_map = dict(interface=int(interface),
+                                       environment=env_id,
+                                       range_vlans=v)
+                    client.create_api_interface_request(
+                    ).associate_interface_environments([int_env_map])
             except NetworkAPIClientError as e:
                 logger.error(e)
                 messages.add_message(
@@ -927,10 +944,14 @@ def edit_channel_(request, channel_id=None):
         else:
             int_type = "Trunk"
 
-            for e, v in zip(request.POST.getlist('environment'), request.POST.getlist('rangevlan')):
-                env_id = e.split("-")[0]
-                group = dict(env=int(env_id), vlans=v)
-                envs_vlans.append(group)
+            # for e, v in zip(request.POST.getlist('environment'), request.POST.getlist('rangevlan')):
+            #     env_id = e.split("-")[0]
+            #     group = dict(env=int(env_id), vlans=v)
+            #     envs_vlans.append(group)
+
+            for v in request.POST.getlist('rangevlan'):
+                if v:
+                    envs_vlans.append(dict(env=None, vlans=v))
 
         channel_obj = dict(
             id=channel_id,

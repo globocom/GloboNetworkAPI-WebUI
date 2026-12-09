@@ -130,7 +130,7 @@
         <div id="more_envs_ch{{ default.id }}">
             {% for env in  default.environments %}
                 <div class="rows" id="ch_env_row{{ default.id }}_div_{{ forloop.counter0 }}">
-                    <div class="text-fields">
+                    <div class="text-fields" style="display:none;">
                         <label class="form-control-label"
                                for="ch_envs{{ default.id }}_div_{{ forloop.counter0 }}">
                             Ambiente
@@ -184,7 +184,7 @@
             {% if not default.environments %}
                 <div id="more_envs_ch{{ default.id }}">
                     <div class="rows" id="ch_env_row{{ default.id }}_div_1">
-                        <div class="text-fields">
+                        <div class="text-fields" style="display:none;">
                             <label class="form-control-label"
                                    for="ch_envs{{ default.id }}_div_1">
                                 Ambiente
@@ -230,7 +230,7 @@
         {% else %}
         <div id="more_envs_ch{{ default.id }}" style="display:none;">
             <div class="rows" id="ch_env_row{{ default.id }}_div_1">
-                <div class="text-fields">
+                <div class="text-fields" style="display:none;">
                     <label class="form-control-label"
                            for="ch_envs{{ default.id }}_div_1">
                         Ambiente
