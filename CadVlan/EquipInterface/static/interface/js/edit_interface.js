@@ -101,6 +101,7 @@ function moreEnvsCh(interface_id, foorloopNumber) {
 
         let addBlockElemSw = document.createElement('div');
         $(addBlockElemSw).addClass('text-fields');
+        $(addBlockElemSw).hide();
         $(addBlockElemSw).appendTo($(addBlockRow));
 
         let labelEquip = document.createElement('Label');

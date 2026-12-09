@@ -29,8 +29,8 @@ $(document).ready(function() {
             }
 	}});
 
-    fillEnvironmentField( "#envs", "environment_list", "rangevlans");
-    fillEnvironmentField( "#ch_envs", "environment_list", "ch_rangevlans");
+    // fillEnvironmentField( "#envs", "environment_list", "rangevlans");
+    // fillEnvironmentField( "#ch_envs", "environment_list", "ch_rangevlans");
 
     fillInterfaceField("#form_switch_name", "equipment_list", "form_switch_interface");
 
@@ -49,24 +49,24 @@ $(document).ready(function() {
         $(addBlockRow).addClass('rows');
         $(addBlockRow).attr('id','form_env_vlans_' + addBlockId);
 
-        let addBlockElemSw = document.createElement('div');
-        $(addBlockElemSw).addClass('text-fields');
-        $(addBlockElemSw).appendTo($(addBlockRow));
+        // let addBlockElemSw = document.createElement('div');
+        // $(addBlockElemSw).addClass('text-fields');
+        // $(addBlockElemSw).appendTo($(addBlockRow));
 
-        let labelEquip = document.createElement('Label');
-        $(labelEquip).addClass('form-control-label');
-        $(labelEquip).attr('for', 'envs' + addBlockId);
-        labelEquip.innerHTML = "Ambiente";
-        $(labelEquip).appendTo($(addBlockElemSw));
+        // let labelEquip = document.createElement('Label');
+        // $(labelEquip).addClass('form-control-label');
+        // $(labelEquip).attr('for', 'envs' + addBlockId);
+        // labelEquip.innerHTML = "Ambiente";
+        // $(labelEquip).appendTo($(addBlockElemSw));
 
-        let inputEquip = document.createElement('input');
-        $(inputEquip).addClass('form-control bs-autocomplete');
-        $(inputEquip).attr('autocomplete','off');
-        $(inputEquip).attr('type','text');
-        $(inputEquip).attr('id','envs' + addBlockId);
-        $(inputEquip).attr('name','environment');
-        $(inputEquip).attr('placeholder','Busque pelo nome...');
-        $(inputEquip).appendTo($(addBlockElemSw));
+        // let inputEquip = document.createElement('input');
+        // $(inputEquip).addClass('form-control bs-autocomplete');
+        // $(inputEquip).attr('autocomplete','off');
+        // $(inputEquip).attr('type','text');
+        // $(inputEquip).attr('id','envs' + addBlockId);
+        // $(inputEquip).attr('name','environment');
+        // $(inputEquip).attr('placeholder','Busque pelo nome...');
+        // $(inputEquip).appendTo($(addBlockElemSw));
 
         let addBlockElemInt = document.createElement('div');
         $(addBlockElemInt).addClass('text-fields');
@@ -115,9 +115,9 @@ $(document).ready(function() {
 
         $(addBlockRow).appendTo($('#more_envs'));
 
-        let autocompleteId = '#envs'.concat(addBlockId);
-        let vlanId = 'rangevlans'.concat(addBlockId);
-        fillEnvironmentField( autocompleteId, "environment_list", vlanId);
+        // let autocompleteId = '#envs'.concat(addBlockId);
+        // let vlanId = 'rangevlans'.concat(addBlockId);
+        // fillEnvironmentField( autocompleteId, "environment_list", vlanId);
 
     });
 
@@ -247,6 +247,7 @@ function moreEnvsCh(interface_id, foorloopNumber) {
 
         let addBlockElemSw = document.createElement('div');
         $(addBlockElemSw).addClass('text-fields');
+        $(addBlockElemSw).hide();
         $(addBlockElemSw).appendTo($(addBlockRow));
 
         let labelEquip = document.createElement('Label');
