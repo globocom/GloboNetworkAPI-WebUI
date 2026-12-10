@@ -176,6 +176,7 @@
         <div id="more_envs">
             {% for env in  default.environments %}
                 <div class="rows" id="env_row{{ forloop.counter0 }}">
+                    <!--
                     <div class="text-fields">
                         <label class="form-control-label"
                                for="envs">
@@ -189,6 +190,7 @@
                                value="{{env.environment.id}} - {{ env.environment.name }}"
                                id="envs">
                     </div>
+                    -->
                     <div class="text-fields">
                         <label class="form-control-label"
                                for="rangevlans">
@@ -225,11 +227,38 @@
                         {% endif %}
                     </div>
                 </div>
+            {% empty %}
+                <div class="rows">
+                    <div class="text-fields">
+                        <label class="form-control-label"
+                               for="rangevlans">
+                            Range de Vlan
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               name="rangevlan"
+                               data-form-field="rangevlan"
+                               placeholder="Ex.: 1-10"
+                               id="rangevlans">
+                    </div>
+                    <div class="text-fields">
+                        <button class="btn btn-social-bottom btn-responsive channel"
+                                type="button"
+                                id="btn_channel_env"
+                                data-toggle="tooltip"
+                                title="Selecionar mais um Ambiente.">
+                            <i class="material-icons" style="color:#FFD17C;font-size:15px;left:50%;">
+                                add
+                            </i>
+                        </button>
+                    </div>
+                </div>
             {% endfor %}
         </div>
         {% else %}
         <div style="display:none;" id="more_envs">
             <div class="rows">
+                <!--
                 <div class="text-fields">
                     <label class="form-control-label"
                            for="envs">
@@ -244,6 +273,7 @@
                            value="{{ env.environment.name }}"
                            id="envs">
                 </div>
+                -->
                 <div class="text-fields">
                     <label class="form-control-label"
                            for="rangevlans">
